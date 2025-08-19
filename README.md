@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# チャット盛り上がり度スコアリングアプリ 🎯
 
-## Getting Started
+チャットの会話内容をリアルタイムで分析し、盛り上がり度を数値化・視覚化するWebアプリケーションです。
+データベースを使用せず、クライアントサイドで完結する軽量なアプリケーションとして設計されています。
 
-First, run the development server:
+## 機能概要 ✨
+
+- **チャット機能**
+  - テキストメッセージの送受信
+  - 送信者の区別（自分/相手）
+  - タイムスタンプ表示
+
+- **リアルタイムスコアリング**
+  - 会話の活発度分析
+  - 感情分析
+  - インタラクション分析
+
+- **視覚化機能**
+  - リアルタイムスコアグラフ
+  - レーダーチャート
+  - 盛り上がりレベル表示（5段階）
+
+## スコアリング要素 📊
+
+各要素は0-5点で評価され、総合スコアは0-100点で表示されます。
+
+### 1. 会話の活発度
+- メッセージの送信頻度
+- 文字数の適切さ
+- 連続した会話のやり取り
+
+### 2. 感情分析
+- 絵文字の使用
+- 感嘆符や疑問符の使用
+- ポジティブ/ネガティブワードの検出
+
+### 3. インタラクション分析
+- 質問と応答のペア
+- 相槌や共感を示す言葉
+- 話題の継続性
+
+## 技術スタック 🛠
+
+- **フレームワーク**: Next.js
+- **スタイリング**: TailwindCSS
+- **グラフ描画**: Chart.js
+- **データ保存**: LocalStorage
+
+## 開発環境のセットアップ 🚀
 
 ```bash
+# リポジトリのクローン
+git clone [repository-url]
+
+# 依存関係のインストール
+npm install
+
+# 開発サーバーの起動
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## プロジェクト構成 📁
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── ChatContainer/
+│   │   ├── ScoreDisplay/
+│   │   └── AnalysisEngine/
+│   ├── hooks/
+│   ├── utils/
+│   └── page.tsx
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 主要コンポーネント 🧩
 
-## Learn More
+### ChatContainer
+- メッセージの表示と入力を管理
+- 会話履歴の保持
 
-To learn more about Next.js, take a look at the following resources:
+### ScoreDisplay
+- スコアのリアルタイム表示
+- グラフとチャートの描画
+- レベル表示
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### AnalysisEngine
+- メッセージの分析
+- スコアの計算
+- 盛り上がり度の評価
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## データの取り扱い 🔒
 
-## Deploy on Vercel
+- すべてのデータはクライアントサイド（LocalStorage）で管理
+- セッション終了時に自動クリア
+- プライバシーに配慮した設計
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## アクセシビリティ ♿️
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- スクリーンリーダー対応
+- キーボード操作サポート
+- 高コントラストモード対応
+
+## 今後の展開 🔮
+
+1. 音声チャット対応
+2. 複数人チャットの分析
+3. カスタムスコアリングルールの設定
+4. 統計データのエクスポート機能
+
+## ライセンス 📝
+
+このプロジェクトはMITライセンスの下で公開されています。
+
+## コントリビューション 🤝
+
+バグ報告や機能改善の提案は、Issueを通じてお願いします。
+プルリクエストも歓迎します！
+
+## 開発者向け情報 👩‍💻👨‍💻
+
+### コードスタイル
+- TypeScriptの厳格な型チェック
+- ESLintとPrettierを使用した一貫性のあるコード
+- コンポーネントの単一責任の原則
+
+### パフォーマンス最適化
+- 不要な再レンダリングの防止
+- メモ化による計算の最適化
+- 効率的なアニメーション処理
+
+---
+
+詳細な実装ガイドやAPIドキュメントは、`docs/`ディレクトリを参照してください。# finding_ai
